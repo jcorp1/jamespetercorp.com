@@ -16,7 +16,7 @@
         }
         .banner-title { margin: 0; font-size: 3em; font-weight: bold; }
         h1 { font-size: 1.5em; margin: 0.83em 0; font-weight: bold; }
-        h2 { font-size: 1.15em; margin: 52px 0 18px; font-weight: bold; text-align: center; color: #2c2115; line-height: 1.35; }
+        h2 { font-size: 1.6em; margin: 52px 0 18px; font-weight: bold; text-align: center; color: #2c2115; line-height: 1.35; }
         p.tagline { font-size: 1.4em; margin: 15px 0 0; }
         p.place-line { font-size: 1.15em; margin: 6px 0 0; }
         nav {
@@ -37,7 +37,7 @@
         }
         nav a:hover { color: #e6d5b8; }
         .section { padding: 60px 20px; max-width: 1040px; margin: 0 auto; }
-        .intro { max-width: 900px; margin: 0 auto 8px; text-align: center; font-size: 1.15em; }
+        .intro { max-width: 900px; margin: 0 auto 8px; text-align: center; font-size: 1.3em; }
         .intro p { margin: 0; }
         .lead h2 { margin-top: 28px; }
         figure {
@@ -51,9 +51,9 @@
         figcaption, .caption {
             padding: 10px 16px 14px;
             text-align: center;
-            font-size: 0.9em;
+            font-size: 1.05em;
             font-weight: normal;
-            color: #555;
+            color: #444;
             line-height: 1.45;
         }
         .sheet { max-width: 584px; margin: 0 auto; }
@@ -75,15 +75,10 @@
             gap: 18px 22px;
             align-items: start;
         }
-        .pair .caption {
-            grid-column: 1 / -1;
-            margin: 0;
-            padding: 2px 12px 0;
-        }
         .closing {
             text-align: center;
-            color: #777;
-            font-size: 0.95em;
+            color: #555;
+            font-size: 1.05em;
             margin: 56px auto 0;
             max-width: 36em;
         }
@@ -117,7 +112,7 @@
             margin: 0 auto;
         }
         .close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #333; }
-        #lightbox-info { margin-top: 15px; text-align: center; font-size: 0.95em; color: #555; font-weight: normal; }
+        #lightbox-info { margin-top: 15px; text-align: center; font-size: 1.05em; color: #555; font-weight: normal; }
         footer.site-footer { text-align: center; padding: 8px 20px 40px; font-size: 0.95em; color: #555; }
         footer.site-footer a { color: #2c2115; }
         footer.site-footer a:hover { color: #5c4a2e; }
@@ -129,8 +124,9 @@
             nav { font-size: 0.98em; padding: 10px 6px; }
             nav a { margin: 2px 9px; display: inline-block; }
             .section { padding: 32px 14px 40px; }
-            .intro { font-size: 1.05em; }
-            h2 { margin-top: 36px; }
+            .intro { font-size: 1.1em; }
+            h2 { font-size: 1.35em; }
+            figcaption, .caption { font-size: 1em; }
             .two, .pair { grid-template-columns: 1fr; }
             .pair .small { width: min(68%, 280px); justify-self: center; }
             .stack { max-width: none; }
@@ -167,9 +163,9 @@
 
         <section class="lead">
             <h2>Contact sheet</h2>
-            <figure class="sheet" onclick="openLightbox(this)" data-caption="One page of many. Each painting takes hundreds of rounds, often more.">
+            <figure class="sheet" onclick="openLightbox(this)" data-caption="One page of many. Each painting takes hundreds of iterations, often more.">
                 <img src="process/midjourney/grid.webp" width="584" height="437" alt="A contact sheet of Midjourney thumbnails, four across and three rows, each a variation of a fisherman in a boat.">
-                <figcaption>One page of many. Each painting takes hundreds of rounds, often more.</figcaption>
+                <figcaption>One page of many. Each painting takes hundreds of iterations, often more.</figcaption>
             </figure>
         </section>
 
@@ -234,13 +230,13 @@
                 </figure>
             </div>
             <div class="pair">
-                <figure class="small" onclick="openLightbox(this)" data-caption="Making cut and paste changes for what I feel is a stronger image.">
+                <figure class="small" onclick="openLightbox(this)">
                     <img src="process/collage-photoshop/2_newer_version.webp" width="919" height="1200" alt="A color print of a fisherman in a boat, photographed on the work table." loading="lazy">
                 </figure>
                 <figure class="large" onclick="openLightbox(this)" data-caption="Making cut and paste changes for what I feel is a stronger image.">
-                    <img src="process/collage-photoshop/3_collage.webp" width="1600" height="1536" alt="A low-angle view of the collage, with the cut-out figure of a man in a boat glued onto an earlier print." loading="lazy">
+                    <img src="process/collage-photoshop/3_collage.webp" width="1600" height="1268" alt="A low-angle view of the collage, with the cut-out figure of a man in a boat glued onto an earlier print." loading="lazy">
+                    <figcaption>Making cut and paste changes for what I feel is a stronger image.</figcaption>
                 </figure>
-                <p class="caption" id="cut-paste-caption">Making cut and paste changes for what I feel is a stronger image.</p>
             </div>
         </section>
 
