@@ -47,7 +47,15 @@
             overflow: hidden;
             box-shadow: 0 8px 25px rgba(0,0,0,0.15);
         }
-        figure img { width: 100%; height: auto; display: block; cursor: pointer; }
+        figure img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 60vh;
+            margin: 0 auto;
+            cursor: pointer;
+        }
         figcaption, .caption {
             padding: 10px 16px 14px;
             text-align: center;
@@ -57,24 +65,25 @@
             line-height: 1.45;
         }
         .sheet { max-width: 584px; margin: 0 auto; }
-        .two {
+        .row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 22px;
+            align-items: start;
         }
-        .stack {
-            max-width: 760px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
+        .row figure { min-width: 0; }
+        .row.single {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
         }
+        .row.single figure { width: min(100%, calc((100% - 22px) / 2)); }
         .pair {
             display: grid;
             grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.65fr);
             gap: 18px 22px;
             align-items: start;
         }
+        .pair figure { min-width: 0; }
         .closing {
             text-align: center;
             color: #555;
@@ -127,9 +136,9 @@
             .intro { font-size: 1.1em; }
             h2 { font-size: 1.35em; }
             figcaption, .caption { font-size: 1em; }
-            .two, .pair { grid-template-columns: 1fr; }
+            .row, .pair { grid-template-columns: 1fr; }
+            .row.single figure { width: 100%; }
             .pair .small { width: min(68%, 280px); justify-self: center; }
-            .stack { max-width: none; }
         }
     </style>
 </head>
@@ -158,7 +167,7 @@
     <div class="section">
         <div class="intro">
             <h1>Process</h1>
-            <p>Every painting starts as an idea in my mind. I translate it into words for Midjourney, then keep adjusting the words and the images until the picture comes close to the one in my mind. Midjourney gives me a structure; the mark itself starts later, when I paint by hand.</p>
+            <p>Every painting starts as an idea in my mind. I translate it into words for Midjourney, then keep adjusting the words and the images until the picture comes close to the one in my mind. Midjourney gives me a structure; the mark itself starts later, when I paint by hand. Each iteration was a response to what wasn't working yet.</p>
         </div>
 
         <section class="lead">
@@ -171,10 +180,10 @@
 
         <section>
             <h2>Stage A — Finding the words</h2>
-            <div class="two">
-                <figure onclick="openLightbox(this)" data-caption="He faces us, still, on calm water; a large moon and gold panels.">
+            <div class="row">
+                <figure onclick="openLightbox(this)" data-caption="Water is too calm, it is too dark and the fisherman is too small.">
                     <img src="process/midjourney/A1.webp" width="1002" height="998" alt="A fisherman faces us in a worn rowboat on calm water, under a large pale moon and gold panels." loading="lazy">
-                    <figcaption>He faces us, still, on calm water; a large moon and gold panels.</figcaption>
+                    <figcaption>Water is too calm, it is too dark and the fisherman is too small.</figcaption>
                 </figure>
                 <figure onclick="openLightbox(this)" data-caption="He stands in the boat now, hooded; a face fills the sky.">
                     <img src="process/midjourney/A2.webp" width="1017" height="1021" alt="A hooded, bearded figure stands in a boat; a large face fills the sky above him." loading="lazy">
@@ -185,7 +194,7 @@
 
         <section>
             <h2>Transition</h2>
-            <div class="stack">
+            <div class="row single">
                 <figure onclick="openLightbox(this)" data-caption="The words change. He turns his back to us, in rough water, under a pale tree and a great orb.">
                     <img src="process/midjourney/T.webp" width="1024" height="1021" alt="A fisherman, seen from behind, sits in a wooden boat on rough water, under a pale tree and a large orb." loading="lazy">
                     <figcaption>The words change. He turns his back to us, in rough water, under a pale tree and a great orb.</figcaption>
@@ -195,7 +204,7 @@
 
         <section>
             <h2>Stage B — The words set; the image shifts</h2>
-            <div class="stack">
+            <div class="row">
                 <figure onclick="openLightbox(this)" data-caption="Worlds rise in a line across a red field; he is small, his back to us.">
                     <img src="process/midjourney/B1.webp" width="965" height="970" alt="A small figure, seen from behind, sits in a boat on a red field, with a row of globes rising from the water." loading="lazy">
                     <figcaption>Worlds rise in a line across a red field; he is small, his back to us.</figcaption>
@@ -204,6 +213,8 @@
                     <img src="process/midjourney/B2.webp" width="981" height="980" alt="A man in a boat, seen from behind; the left half is a drawing, the right half is painted, with a moon on the divide." loading="lazy">
                     <figcaption>Half drawn, half painted; the moon sits on the divide.</figcaption>
                 </figure>
+            </div>
+            <div class="row single">
                 <figure onclick="openLightbox(this)" data-caption="The gold frame closes in; orange, teal, and a swirl of worlds.">
                     <img src="process/midjourney/B3.webp" width="981" height="986" alt="A fisherman, seen from behind, sits under a gold frame, with orange, teal, and a swirl of globe-like forms." loading="lazy">
                     <figcaption>The gold frame closes in; orange, teal, and a swirl of worlds.</figcaption>
@@ -213,7 +224,7 @@
 
         <section>
             <h2>Chosen, then upscaled</h2>
-            <div class="stack">
+            <div class="row single">
                 <figure onclick="openLightbox(this)" data-caption="Nested frames, a white pour of cloud, the tree; the fisherman with his back to us.">
                     <img src="process/midjourney/final.webp" width="1071" height="1072" alt="A fisherman, seen from behind, in nested gold frames, with a tree, a moon, and a white pour of cloud." loading="lazy">
                     <figcaption>Nested frames, a white pour of cloud, the tree; the fisherman with his back to us.</figcaption>
@@ -223,7 +234,7 @@
 
         <section>
             <h2>Cut and paste</h2>
-            <div class="stack">
+            <div class="row single">
                 <figure onclick="openLightbox(this)" data-caption="Three versions, printed small.">
                     <img src="process/collage-photoshop/1_three_prints.webp" width="1600" height="971" alt="Three small prints of a fisherman in a boat, laid out in a row on a brown work board." loading="lazy">
                     <figcaption>Three versions, printed small.</figcaption>
@@ -242,7 +253,7 @@
 
         <section>
             <h2>Photoshop</h2>
-            <div class="stack">
+            <div class="row">
                 <figure onclick="openLightbox(this)" data-caption="Scanned and adjusted in Photoshop.">
                     <img src="process/collage-photoshop/4_photoshop.webp" width="1188" height="1188" alt="A color scan of the collage: a fisherman with his back to us, facing a moonlit sea." loading="lazy">
                     <figcaption>Scanned and adjusted in Photoshop.</figcaption>
@@ -256,7 +267,7 @@
 
         <section>
             <h2>Tissue and glue</h2>
-            <div class="stack">
+            <div class="row">
                 <figure onclick="openLightbox(this)" data-caption="Printed on tissue and left overnight so the toner sets.">
                     <img src="process/tissue-glue/1_tissue_lift.webp" width="1200" height="1600" alt="A hand lifts a printed tissue from a stack on the work table." loading="lazy">
                     <figcaption>Printed on tissue and left overnight so the toner sets.</figcaption>
