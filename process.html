@@ -66,6 +66,16 @@
             color: #444;
             line-height: 1.45;
         }
+        .subhead {
+            margin: -8px 0 18px;
+            text-align: center;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 1.05em;
+            color: #555;
+            line-height: 1.4;
+        }
+        figure.plain { padding-bottom: 10px; }
         .sheet { max-width: 584px; margin: 0 auto; }
         .row {
             display: grid;
@@ -182,14 +192,15 @@
 
         <section>
             <h2>Stage A — Finding the words</h2>
+            <p class="subhead">Changing the images with word prompts.</p>
             <div class="row">
                 <figure onclick="openLightbox(this)" data-caption="Water is too calm, it is too dark and the fisherman is too small.">
                     <img src="process/midjourney/A1.webp" width="1002" height="998" alt="A fisherman faces us in a worn rowboat on calm water, under a large pale moon and gold panels." loading="lazy">
                     <figcaption>Water is too calm, it is too dark and the fisherman is too small.</figcaption>
                 </figure>
-                <figure onclick="openLightbox(this)" data-caption="He stands in the boat now, hooded; a face fills the sky.">
+                <figure onclick="openLightbox(this)" data-caption="To tell the story, he needs to face the ocean. Replace the face at the top with sky.">
                     <img src="process/midjourney/A2.webp" width="1017" height="1021" alt="A hooded, bearded figure stands in a boat; a large face fills the sky above him." loading="lazy">
-                    <figcaption>He stands in the boat now, hooded; a face fills the sky.</figcaption>
+                    <figcaption>To tell the story, he needs to face the ocean. Replace the face at the top with sky.</figcaption>
                 </figure>
             </div>
         </section>
@@ -197,29 +208,30 @@
         <section>
             <h2>Transition</h2>
             <div class="row single">
-                <figure onclick="openLightbox(this)" data-caption="The words change. He turns his back to us, in rough water, under a pale tree and a great orb.">
+                <figure onclick="openLightbox(this)" data-caption="These words are OK, but the boat and fisherman need to be more in the forefront and larger.">
                     <img src="process/midjourney/T.webp" width="1024" height="1021" alt="A fisherman, seen from behind, sits in a wooden boat on rough water, under a pale tree and a large orb." loading="lazy">
-                    <figcaption>The words change. He turns his back to us, in rough water, under a pale tree and a great orb.</figcaption>
+                    <figcaption>These words are OK, but the boat and fisherman need to be more in the forefront and larger.</figcaption>
                 </figure>
             </div>
         </section>
 
         <section>
             <h2>Stage B — The words set; the image shifts</h2>
+            <p class="subhead">Changing the painting with image prompts from my past paintings.</p>
             <div class="row">
-                <figure onclick="openLightbox(this)" data-caption="Worlds rise in a line across a red field; he is small, his back to us.">
+                <figure onclick="openLightbox(this)" data-caption="The words rising are interesting, but not this story. The man is still too small.">
                     <img src="process/midjourney/B1.webp" width="965" height="970" alt="A small figure, seen from behind, sits in a boat on a red field, with a row of globes rising from the water." loading="lazy">
-                    <figcaption>Worlds rise in a line across a red field; he is small, his back to us.</figcaption>
+                    <figcaption>The words rising are interesting, but not this story. The man is still too small.</figcaption>
                 </figure>
-                <figure onclick="openLightbox(this)" data-caption="Half drawn, half painted; the moon sits on the divide.">
+                <figure onclick="openLightbox(this)" data-caption="Half drawn, half painted detracts from the story.">
                     <img src="process/midjourney/B2.webp" width="981" height="980" alt="A man in a boat, seen from behind; the left half is a drawing, the right half is painted, with a moon on the divide." loading="lazy">
-                    <figcaption>Half drawn, half painted; the moon sits on the divide.</figcaption>
+                    <figcaption>Half drawn, half painted detracts from the story.</figcaption>
                 </figure>
             </div>
             <div class="row single">
-                <figure onclick="openLightbox(this)" data-caption="The gold frame closes in; orange, teal, and a swirl of worlds.">
+                <figure onclick="openLightbox(this)" data-caption="The frame is working, and the man is a good size. The map figure on the left detracts.">
                     <img src="process/midjourney/B3.webp" width="981" height="986" alt="A fisherman, seen from behind, sits under a gold frame, with orange, teal, and a swirl of globe-like forms." loading="lazy">
-                    <figcaption>The gold frame closes in; orange, teal, and a swirl of worlds.</figcaption>
+                    <figcaption>The frame is working, and the man is a good size. The map figure on the left detracts.</figcaption>
                 </figure>
             </div>
         </section>
@@ -227,9 +239,8 @@
         <section>
             <h2>Upscaled</h2>
             <div class="row single">
-                <figure onclick="openLightbox(this)" data-caption="Nested frames, a white pour of cloud, the tree; the fisherman with his back to us.">
-                    <img src="process/midjourney/final.webp" width="1071" height="1072" alt="A fisherman, seen from behind, in nested gold frames, with a tree, a moon, and a white pour of cloud." loading="lazy">
-                    <figcaption>Nested frames, a white pour of cloud, the tree; the fisherman with his back to us.</figcaption>
+                <figure class="plain" onclick="openLightbox(this)">
+                    <img src="process/midjourney/final.webp" width="1600" height="1600" alt="The chosen Midjourney image: a fisherman in a boat, seen from behind, facing a rough sea under a moon, framed by organic forms." loading="lazy">
                 </figure>
             </div>
         </section>
