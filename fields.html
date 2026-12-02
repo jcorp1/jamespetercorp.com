@@ -88,6 +88,8 @@
             margin: 0 auto;
         }
         .close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #333; }
+        .price-line { font-size: 0.85em; color: #777; font-weight: normal; margin-top: 4px; }
+        .price-line a { color: #777; }
         footer.site-footer { text-align: center; padding: 8px 20px 40px; font-size: 0.95em; color: #555; }
         footer.site-footer a { color: #2c2115; }
         footer.site-footer a:hover { color: #5c4a2e; }
@@ -120,39 +122,39 @@
         </div>
 
         <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Meadow Mist" data-size="24×36" data-year="2026" data-avail="Not currently available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Meadow Mist" data-size="24×36" data-year="2026" data-avail="Sold" data-price-kind="sold">
                 <img src="meadow-mist.webp" alt="Meadow Mist – reeds and pale flowers in a misty field by James Peter Corp">
                 <div class="caption">Meadow Mist</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Memory of the Meadow" data-size="60×48" data-year="2025" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Memory of the Meadow" data-size="60×48" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$7,100">
                 <img src="Memory-of-the-Meadow.webp" alt="Memory of the Meadow – a weathered blue barn in a flowered field by James Peter Corp">
                 <div class="caption">Memory of the Meadow</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Orchard Path" data-size="60×38" data-year="2016" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Orchard Path" data-size="60×38" data-year="2016" data-avail="Available" data-price-kind="available" data-price="$6,300">
                 <img src="Orchard-Path.webp" alt="Orchard Path – a path through rows of blossoming trees by James Peter Corp">
                 <div class="caption">Orchard Path</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Spectral Canopy" data-size="60×48" data-year="2024" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Spectral Canopy" data-size="60×48" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$7,100">
                 <img src="Spectral-Canopy.webp" alt="Spectral Canopy – trees in dotted color under a sunset sky by James Peter Corp">
                 <div class="caption">Spectral Canopy</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Blue Horizon Field" data-size="62×39" data-year="2016" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Blue Horizon Field" data-size="62×39" data-year="2016" data-avail="Available" data-price-kind="available" data-price="$5,500">
                 <img src="Blue-Horizon-Field.webp" alt="Blue Horizon Field – a blue field under a green horizon by James Peter Corp">
                 <div class="caption">Blue Horizon Field</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Golden Harvest Dawn" data-size="50×30" data-year="2019" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Golden Harvest Dawn" data-size="50×30" data-year="2019" data-avail="Available" data-price-kind="available" data-price="$4,850">
                 <img src="Golden-Harvest-Dawn.webp" alt="Golden Harvest Dawn – a gold field and pale trees under a dark sky by James Peter Corp">
                 <div class="caption">Golden Harvest Dawn</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Cotton Mist" data-size="60×38" data-year="2017" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Cotton Mist" data-size="60×38" data-year="2017" data-avail="Available" data-price-kind="available" data-price="$6,300">
                 <img src="Cotton-Mist.webp" alt="Cotton Mist – pale cotton plants against a light sky by James Peter Corp">
                 <div class="caption">Cotton Mist</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Lavender Veil" data-size="64×64" data-year="2016" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Lavender Veil" data-size="64×64" data-year="2016" data-avail="Available" data-price-kind="available" data-price="$6,200">
                 <img src="Lavender-Veil.webp" alt="Lavender Veil – a band of purple blossoms across a gold field by James Peter Corp">
                 <div class="caption">Lavender Veil</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Labyrinth Path" data-size="18×24" data-year="2025" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Labyrinth Path" data-size="18×24" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$1,200">
                 <img src="Labyrinth-Path.webp" alt="Labyrinth Path – a patterned path beside trees and a dark doorway by James Peter Corp">
                 <div class="caption">Labyrinth Path</div>
             </div>
@@ -169,16 +171,33 @@
     </div>
 
     <script>
+        function priceLine(el) {
+            const kind = el.getAttribute('data-price-kind');
+            if (!kind) return '';
+            if (kind === 'sold') return '<div class="price-line">Original · Sold</div>';
+            const price = el.getAttribute('data-price');
+            if (kind === 'show') {
+                const name = el.getAttribute('data-show');
+                const url = el.getAttribute('data-show-url');
+                const through = el.getAttribute('data-show-through');
+                return `<div class="price-line">Original · ${price} · at <a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a> through ${through}</div>`;
+            }
+            return `<div class="price-line">Original · ${price}</div>`;
+        }
+
         function openLightbox(el) {
             const img = el.querySelector('img').src;
             const title = el.getAttribute('data-title');
             const size = el.getAttribute('data-size');
             const year = el.getAttribute('data-year');
             const avail = el.getAttribute('data-avail');
+            const priced = el.getAttribute('data-price-kind');
+            const sizeLine = priced ? `${size}" (${year})` : `${size}" (${year}, ${avail})`;
             document.getElementById('lightbox-image').src = img;
             document.getElementById('lightbox-info').innerHTML = 
                 `<strong>${title}</strong><br>` +
-                `${size}" (${year}, ${avail})`;
+                sizeLine +
+                priceLine(el);
             document.getElementById('lightbox').style.display = 'flex';
         }
 
@@ -189,7 +208,7 @@
 
     <footer class="site-footer">
         <p>Prints available from <a href="https://www.pictorem.com/gallery/James.Peter.Corp" target="_blank" rel="noopener noreferrer">Pictorem</a> · <a href="https://fineartamerica.com/profiles/james-corp" target="_blank" rel="noopener noreferrer">Fine Art America</a><br>
-        <a href="https://x.com/JamesPCorp1" target="_blank" rel="noopener noreferrer">Follow on X</a></p>
+        <a href="https://x.com/JamesPCorp1" target="_blank" rel="noopener noreferrer">Follow on X</a> · <a href="https://www.facebook.com/jim.corp.10" target="_blank" rel="noopener noreferrer">Follow on Facebook</a></p>
     </footer>
 <script data-goatcounter="https://jamespetercorp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -92,6 +92,8 @@
             margin: 0 auto;
         }
         .close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #333; }
+        .price-line { font-size: 0.85em; color: #777; font-weight: normal; margin-top: 4px; }
+        .price-line a { color: #777; }
         footer.site-footer { text-align: center; padding: 8px 20px 40px; font-size: 0.95em; color: #555; }
         footer.site-footer a { color: #2c2115; }
         footer.site-footer a:hover { color: #5c4a2e; }
@@ -155,27 +157,27 @@
 
         <!-- Teaser gallery on Home - 6 images -->
         <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Crimson Awakening">
+            <div class="painting" onclick="openLightbox(this)" data-title="Crimson Awakening" data-price-kind="available" data-price="$5,350">
                 <img src="Crimson-Awakening.webp" alt="Crimson Awakening – red and violet blossoms on a dark ground by James Peter Corp">
                 <div class="caption">Crimson Awakening</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Guardians of the Bloom">
+            <div class="painting" onclick="openLightbox(this)" data-title="Guardians of the Bloom" data-price-kind="sold" data-avail="Sold">
                 <img src="Guardians-of-the-Bloom.webp" alt="Guardians of the Bloom – bees around a pale flower with a red center by James Peter Corp">
                 <div class="caption">Guardians of the Bloom</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Last Pollen">
+            <div class="painting" onclick="openLightbox(this)" data-title="The Last Pollen" data-price-kind="show" data-price="$3,200" data-show="SOAG Annual Juried Show" data-show-url="https://soagithaca.org/2026-annual-juried-show-awards/" data-show-through="December 27">
                 <img src="The-Last-Pollen.webp" alt="The Last Pollen – a bee above a red bloom inside a golden arc by James Peter Corp">
                 <div class="caption">The Last Pollen</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage">
+            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-price-kind="available" data-price="$5,350">
                 <img src="Final-Passage.webp" alt="Final Passage – a figure in a doorway and a boat by the sea by James Peter Corp">
                 <div class="caption">Final Passage</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Stormfall">
+            <div class="painting" onclick="openLightbox(this)" data-title="Stormfall" data-price-kind="available" data-price="$4,850">
                 <img src="Stormfall.webp" alt="Stormfall – a red and blue spiral of scratched color by James Peter Corp">
                 <div class="caption">Stormfall</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Memory of the Meadow">
+            <div class="painting" onclick="openLightbox(this)" data-title="Memory of the Meadow" data-price-kind="available" data-price="$7,100">
                 <img src="Memory-of-the-Meadow.webp" alt="Memory of the Meadow – a weathered blue barn in a flowered field by James Peter Corp">
                 <div class="caption">Memory of the Meadow</div>
             </div>
@@ -192,10 +194,24 @@
     </div>
 
     <script>
+        function priceLine(el) {
+            const kind = el.getAttribute('data-price-kind');
+            if (!kind) return '';
+            if (kind === 'sold') return '<div class="price-line">Original · Sold</div>';
+            const price = el.getAttribute('data-price');
+            if (kind === 'show') {
+                const name = el.getAttribute('data-show');
+                const url = el.getAttribute('data-show-url');
+                const through = el.getAttribute('data-show-through');
+                return `<div class="price-line">Original · ${price} · at <a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a> through ${through}</div>`;
+            }
+            return `<div class="price-line">Original · ${price}</div>`;
+        }
+
         function openLightbox(el) {
             document.getElementById('lightbox-image').src = el.querySelector('img').src;
             const title = el.getAttribute('data-title');
-            document.getElementById('lightbox-info').innerHTML = `<strong>${title}</strong>`;
+            document.getElementById('lightbox-info').innerHTML = `<strong>${title}</strong>` + priceLine(el);
             document.getElementById('lightbox').style.display = 'flex';
         }
 
@@ -206,7 +222,7 @@
 
     <footer class="site-footer">
         <p>Prints available from <a href="https://www.pictorem.com/gallery/James.Peter.Corp" target="_blank" rel="noopener noreferrer">Pictorem</a> · <a href="https://fineartamerica.com/profiles/james-corp" target="_blank" rel="noopener noreferrer">Fine Art America</a><br>
-        <a href="https://x.com/JamesPCorp1" target="_blank" rel="noopener noreferrer">Follow on X</a></p>
+        <a href="https://x.com/JamesPCorp1" target="_blank" rel="noopener noreferrer">Follow on X</a> · <a href="https://www.facebook.com/jim.corp.10" target="_blank" rel="noopener noreferrer">Follow on Facebook</a></p>
     </footer>
 <script data-goatcounter="https://jamespetercorp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

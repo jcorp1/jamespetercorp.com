@@ -91,6 +91,8 @@
             margin: 0 auto;
         }
         .close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #333; }
+        .price-line { font-size: 0.85em; color: #777; font-weight: normal; margin-top: 4px; }
+        .price-line a { color: #777; }
         footer.site-footer { text-align: center; padding: 8px 20px 40px; font-size: 0.95em; color: #555; }
         footer.site-footer a { color: #2c2115; }
         footer.site-footer a:hover { color: #5c4a2e; }
@@ -123,23 +125,23 @@
         </div>
 
         <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Solstice" data-size="20×30" data-year="2026" data-avail="Available" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
+            <div class="painting" onclick="openLightbox(this)" data-title="Solstice" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
                 <img src="Solstice.webp" alt="Solstice – a sunflower and a bee before a dark sun by James Peter Corp">
                 <div class="caption">Solstice</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Gathering" data-size="20×30" data-year="2026" data-avail="Available" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
+            <div class="painting" onclick="openLightbox(this)" data-title="The Gathering" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
                 <img src="The-Gathering.webp" alt="The Gathering – two bees among honeycomb flowers by James Peter Corp">
                 <div class="caption">The Gathering</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Two Visitors" data-size="20×30" data-year="2026" data-avail="Available" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
+            <div class="painting" onclick="openLightbox(this)" data-title="Two Visitors" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
                 <img src="Two-Visitors.webp" alt="Two Visitors – two bees on a large red flower by James Peter Corp">
                 <div class="caption">Two Visitors</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Golden Thread" data-size="20×30" data-year="2026" data-avail="Available" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
+            <div class="painting" onclick="openLightbox(this)" data-title="Golden Thread" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
                 <img src="Golden-Thread.webp" alt="Golden Thread – poppies, gold lines, and a bee by James Peter Corp">
                 <div class="caption">Golden Thread</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Seed Time" data-size="20×30" data-year="2026" data-avail="Available" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
+            <div class="painting" onclick="openLightbox(this)" data-title="Seed Time" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
                 <img src="Seed-Time.webp" alt="Seed Time – sunflowers hanging down a dark panel by James Peter Corp">
                 <div class="caption">Seed Time</div>
             </div>
@@ -156,6 +158,20 @@
     </div>
 
     <script>
+        function priceLine(el) {
+            const kind = el.getAttribute('data-price-kind');
+            if (!kind) return '';
+            if (kind === 'sold') return '<div class="price-line">Original · Sold</div>';
+            const price = el.getAttribute('data-price');
+            if (kind === 'show') {
+                const name = el.getAttribute('data-show');
+                const url = el.getAttribute('data-show-url');
+                const through = el.getAttribute('data-show-through');
+                return `<div class="price-line">Original · ${price} · at <a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a> through ${through}</div>`;
+            }
+            return `<div class="price-line">Original · ${price}</div>`;
+        }
+
         function openLightbox(el) {
             const img = el.querySelector('img').src;
             const title = el.getAttribute('data-title');
@@ -163,11 +179,14 @@
             const year = el.getAttribute('data-year');
             const avail = el.getAttribute('data-avail');
             const medium = el.getAttribute('data-medium');
+            const priced = el.getAttribute('data-price-kind');
+            const sizeLine = priced ? `${size}" (${year})` : `${size}" (${year}, ${avail})`;
             document.getElementById('lightbox-image').src = img;
             document.getElementById('lightbox-info').innerHTML = 
                 `<strong>${title}</strong><br>` +
-                `${size}" (${year}, ${avail})<br>` +
-                `${medium}`;
+                `${sizeLine}<br>` +
+                `${medium}` +
+                priceLine(el);
             document.getElementById('lightbox').style.display = 'flex';
         }
 
@@ -178,7 +197,7 @@
 
     <footer class="site-footer">
         <p>Prints available from <a href="https://www.pictorem.com/gallery/James.Peter.Corp" target="_blank" rel="noopener noreferrer">Pictorem</a> · <a href="https://fineartamerica.com/profiles/james-corp" target="_blank" rel="noopener noreferrer">Fine Art America</a><br>
-        <a href="https://x.com/JamesPCorp1" target="_blank" rel="noopener noreferrer">Follow on X</a></p>
+        <a href="https://x.com/JamesPCorp1" target="_blank" rel="noopener noreferrer">Follow on X</a> · <a href="https://www.facebook.com/jim.corp.10" target="_blank" rel="noopener noreferrer">Follow on Facebook</a></p>
     </footer>
 <script data-goatcounter="https://jamespetercorp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
