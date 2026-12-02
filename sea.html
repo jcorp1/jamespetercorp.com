@@ -161,15 +161,15 @@
         function priceLine(el) {
             const kind = el.getAttribute('data-price-kind');
             if (!kind) return '';
-            if (kind === 'sold') return '<div class="price-line">Sold</div>';
+            if (kind === 'sold') return '<div class="price-line">Original · Sold</div>';
             const price = el.getAttribute('data-price');
             if (kind === 'show') {
                 const name = el.getAttribute('data-show');
                 const url = el.getAttribute('data-show-url');
                 const through = el.getAttribute('data-show-through');
-                return `<div class="price-line">${price} · at <a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a> through ${through}</div>`;
+                return `<div class="price-line">Original · ${price} · at <a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a> through ${through}</div>`;
             }
-            return `<div class="price-line">Available · ${price}</div>`;
+            return `<div class="price-line">Original · ${price}</div>`;
         }
 
         function openLightbox(el) {
