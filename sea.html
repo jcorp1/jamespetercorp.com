@@ -91,6 +91,8 @@
             margin: 0 auto;
         }
         .close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #333; }
+        .price-line { font-size: 0.85em; color: #777; font-weight: normal; margin-top: 4px; }
+        .price-line a { color: #777; }
         footer.site-footer { text-align: center; padding: 8px 20px 40px; font-size: 0.95em; color: #555; }
         footer.site-footer a { color: #2c2115; }
         footer.site-footer a:hover { color: #5c4a2e; }
@@ -123,7 +125,7 @@
         </div>
 
         <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="The Call Remains" data-size="24×36" data-year="2026" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="The Call Remains" data-size="24×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$3,250">
                 <img src="The-Call-Remains.webp" alt="The Call Remains – a figure on a pier beside a boat and rough water by James Peter Corp">
                 <div class="caption">The Call Remains</div>
             </div>
@@ -131,15 +133,15 @@
                 <img src="Crossing-Over.webp" alt="A lone figure stands on a red shore before a dark doorway as waves surge under a starry night sky with a full moon.">
                 <div class="caption">Crossing Over</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Crossing" data-size="48×60" data-year="2026" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="The Crossing" data-size="48×60" data-year="2026" data-avail="Available" data-price-kind="show" data-price="$7,100" data-show="CSMA Community Art Show" data-show-url="https://csma-ithaca.org/" data-show-through="January 26">
                 <img src="The-Crossing.webp" alt="The Crossing – a figure facing a boat in heavy waves by James Peter Corp">
                 <div class="caption">The Crossing</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Starfall" data-size="48×36" data-year="2026" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Starfall" data-size="48×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$5,200">
                 <img src="Starfall.webp" alt="Starfall – a lone figure on a gold path under a star-filled sky by James Peter Corp">
                 <div class="caption">Starfall</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-size="52×34" data-year="2026" data-avail="Available">
+            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-size="52×34" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$5,350">
                 <img src="Final-Passage.webp" alt="Final Passage – a figure in a doorway and a boat by the sea by James Peter Corp">
                 <div class="caption">Final Passage</div>
             </div>
@@ -156,16 +158,33 @@
     </div>
 
     <script>
+        function priceLine(el) {
+            const kind = el.getAttribute('data-price-kind');
+            if (!kind) return '';
+            if (kind === 'sold') return '<div class="price-line">Sold</div>';
+            const price = el.getAttribute('data-price');
+            if (kind === 'show') {
+                const name = el.getAttribute('data-show');
+                const url = el.getAttribute('data-show-url');
+                const through = el.getAttribute('data-show-through');
+                return `<div class="price-line">${price} · at <a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a> through ${through}</div>`;
+            }
+            return `<div class="price-line">Available · ${price}</div>`;
+        }
+
         function openLightbox(el) {
             const img = el.querySelector('img').src;
             const title = el.getAttribute('data-title');
             const size = el.getAttribute('data-size');
             const year = el.getAttribute('data-year');
             const avail = el.getAttribute('data-avail');
+            const priced = el.getAttribute('data-price-kind');
+            const sizeLine = priced ? `${size}" (${year})` : `${size}" (${year}, ${avail})`;
             document.getElementById('lightbox-image').src = img;
             document.getElementById('lightbox-info').innerHTML = 
                 `<strong>${title}</strong><br>` +
-                `${size}" (${year}, ${avail})`;
+                sizeLine +
+                priceLine(el);
             document.getElementById('lightbox').style.display = 'flex';
         }
 
