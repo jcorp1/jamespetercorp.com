@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process</title>
+    <meta name="description" content="Every painting starts as an idea in my mind. From words and images, through collage and Photoshop, to tissue on the easel.">
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f8f5f0; color: #333; line-height: 1.6; }
+        header {
+            background: linear-gradient(to bottom, #242c30 0%, #2e6c71 45%, #66a6a0 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px 60px;
+        }
+        .banner-title { margin: 0; font-size: 3em; font-weight: bold; }
+        h1 { font-size: 1.5em; margin: 0.83em 0; font-weight: bold; }
+        h2 { font-size: 1.6em; margin: 52px 0 18px; font-weight: bold; text-align: center; color: #2c2115; line-height: 1.35; }
+        p.tagline { font-size: 1.4em; margin: 15px 0 0; }
+        p.place-line { font-size: 1.15em; margin: 6px 0 0; }
+        nav {
+            background: #2c2115;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.9;
+        }
+        nav a {
+            color: white;
+            margin: 0 18px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover { color: #e6d5b8; }
+        .section { padding: 60px 20px; max-width: 1040px; margin: 0 auto; }
+        .intro { max-width: 900px; margin: 0 auto 8px; text-align: center; font-size: 1.3em; }
+        .intro p { margin: 0; }
+        .lead h2 { margin-top: 28px; }
+        figure {
+            margin: 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            box-sizing: border-box;
+            padding: 10px 10px 0;
+        }
+        figure img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 60vh;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        figcaption, .caption {
+            padding: 10px 16px 14px;
+            text-align: center;
+            font-size: 1.05em;
+            font-weight: normal;
+            color: #444;
+            line-height: 1.45;
+        }
+        .subhead {
+            margin: -8px 0 18px;
+            text-align: center;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 1.05em;
+            color: #555;
+            line-height: 1.4;
+        }
+        figure.plain { padding-bottom: 10px; }
+        .sheet { max-width: 584px; margin: 0 auto; }
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+        .row + .row,
+        .row + .pair { margin-top: 32px; }
+        .row figure { min-width: 0; }
+        .row.single {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
+        }
+        .row.single figure { width: min(100%, calc((100% - 22px) / 2)); }
+        .pair {
+            display: grid;
+            grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.65fr);
+            gap: 18px 22px;
+            align-items: start;
+        }
+        .pair figure { min-width: 0; }
+        .closing {
+            text-align: center;
+            color: #555;
+            font-size: 1.05em;
+            margin: 56px auto 0;
+            max-width: 36em;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+        }
+        .lightbox img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(90vh - 180px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+        .close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #333; }
+        #lightbox-info { margin-top: 15px; text-align: center; font-size: 1.05em; color: #555; font-weight: normal; }
+        footer.site-footer { text-align: center; padding: 8px 20px 40px; font-size: 0.95em; color: #555; }
+        footer.site-footer a { color: #2c2115; }
+        footer.site-footer a:hover { color: #5c4a2e; }
+        @media (max-width: 760px) {
+            header { padding: 42px 16px 32px; }
+            .banner-title { font-size: 1.9em; }
+            p.tagline { font-size: 1.15em; }
+            p.place-line { font-size: 1em; }
+            nav { font-size: 0.98em; padding: 10px 6px; }
+            nav a { margin: 2px 9px; display: inline-block; }
+            .section { padding: 32px 14px 40px; }
+            .intro { font-size: 1.1em; }
+            h2 { font-size: 1.35em; }
+            figcaption, .caption { font-size: 1em; }
+            .row, .pair { grid-template-columns: 1fr; }
+            .row.single figure { width: 100%; }
+            .pair .small { width: min(68%, 280px); justify-self: center; }
+        }
+    </style>
+</head>
+<body>
+<!-- Draft preview. Not in the sitemap, and not linked from the other pages. -->
+
+    <header>
+        <p class="banner-title">Nature-Inspired Visions</p>
+        <p class="tagline">Paintings by James P Corp</p>
+        <p class="place-line">an Artist in Ithaca, NY</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="florals.html">Florals & Pollinators</a>
+        <a href="radiant.html">Radiant Layers</a>
+        <a href="fields.html">Fields & Horizons</a>
+        <a href="sea.html">Call of the Sea</a>
+        <a href="relief.html">Relief</a>
+        <a href="process.html">Process</a>
+        <a href="bio.html">Bio</a>
+        <a href="cv.html">CV</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="section">
+        <div class="intro">
+            <h1>Process</h1>
+            <p>Every painting starts as an idea in my mind. I put that idea into words for Midjourney, an AI image tool, then keep adjusting the words and the images, often through hundreds of iterations, until the picture comes close to the one in my mind. That gives me a structure; the mark itself starts later, when I paint by hand. Each iteration is a response to what isn't working yet. This is the path for this painting. Others begin differently or take fewer steps.</p>
+        </div>
+
+        <section class="lead">
+            <h2>Contact sheet</h2>
+            <figure class="sheet" onclick="openLightbox(this)" data-caption="One page of many. This painting took hundreds of iterations, often more, before the ones shown below.">
+                <img src="process/midjourney/grid.webp" width="584" height="437" alt="A contact sheet of Midjourney thumbnails, four across and three rows, each a variation of a fisherman in a boat.">
+                <figcaption>One page of many. This painting took hundreds of iterations, often more, before the ones shown below.</figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>Finding the words</h2>
+            <p class="subhead">Changing the images by rewording my text prompt.</p>
+            <div class="row">
+                <figure onclick="openLightbox(this)" data-caption="The water is too calm, the image is too dark, and the fisherman is too small.">
+                    <img src="process/midjourney/A1.webp" width="1002" height="998" alt="A fisherman faces us in a worn rowboat on calm water, under a large pale moon and gold panels." loading="lazy">
+                    <figcaption>The water is too calm, the image is too dark, and the fisherman is too small.</figcaption>
+                </figure>
+                <figure onclick="openLightbox(this)" data-caption="He needs to face the ocean. Replace the face at the top with sky.">
+                    <img src="process/midjourney/A2.webp" width="1017" height="1021" alt="A hooded, bearded figure stands in a boat; a large face fills the sky above him." loading="lazy">
+                    <figcaption>He needs to face the ocean. Replace the face at the top with sky.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Where the words landed</h2>
+            <div class="row single">
+                <figure onclick="openLightbox(this)" data-caption="He is now looking out to sea and the rough water, but he needs to be larger and more in the foreground.">
+                    <img src="process/midjourney/T.webp" width="1024" height="1021" alt="A fisherman, seen from behind, sits in a wooden boat on rough water, under a pale tree and a large orb." loading="lazy">
+                    <figcaption>He is now looking out to sea and the rough water, but he needs to be larger and more in the foreground.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>The words set; the image shifts</h2>
+            <p class="subhead">Keeping the words, and feeding in images of my past paintings to steer the look.</p>
+            <div class="row">
+                <figure onclick="openLightbox(this)" data-caption="The rising worlds are interesting, but not for this story. The man is still too small.">
+                    <img src="process/midjourney/B1.webp" width="965" height="970" alt="A small figure, seen from behind, sits in a boat on a red field, with a row of globes rising from the water." loading="lazy">
+                    <figcaption>The rising worlds are interesting, but not for this story. The man is still too small.</figcaption>
+                </figure>
+                <figure onclick="openLightbox(this)" data-caption="The half-drawn, half-painted look detracts from the story.">
+                    <img src="process/midjourney/B2.webp" width="981" height="980" alt="A man in a boat, seen from behind; the left half is a drawing, the right half is painted, with a moon on the divide." loading="lazy">
+                    <figcaption>The half-drawn, half-painted look detracts from the story.</figcaption>
+                </figure>
+            </div>
+            <div class="row single">
+                <figure onclick="openLightbox(this)" data-caption="The frame works and the man is the right size. The shape on the left reads as South America, which is distracting.">
+                    <img src="process/midjourney/B3.webp" width="981" height="986" alt="A fisherman, seen from behind, sits under a gold frame, with orange, teal, and a swirl of globe-like forms." loading="lazy">
+                    <figcaption>The frame works and the man is the right size. The shape on the left reads as South America, which is distracting.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Upscaled</h2>
+            <div class="row single">
+                <figure onclick="openLightbox(this)" data-caption="The one I chose, enlarged to full detail.">
+                    <img src="process/midjourney/final.webp" width="1600" height="1600" alt="The chosen Midjourney image: a fisherman in a boat, seen from behind, facing a rough sea under a moon, framed by organic forms." loading="lazy">
+                    <figcaption>The one I chose, enlarged to full detail.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cut and paste</h2>
+            <div class="row single">
+                <figure onclick="openLightbox(this)" data-caption="I chose the center one. The fisherman in the boat came from the image on the right.">
+                    <img src="process/collage-photoshop/1_three_prints.webp" width="1600" height="971" alt="Three small prints of a fisherman in a boat, laid out in a row on a brown work board." loading="lazy">
+                    <figcaption>I chose the center one. The fisherman in the boat came from the image on the right.</figcaption>
+                </figure>
+            </div>
+            <div class="pair">
+                <figure class="small" onclick="openLightbox(this)">
+                    <img src="process/collage-photoshop/2_newer_version.webp" width="919" height="1200" alt="A color print of a fisherman in a boat, photographed on the work table." loading="lazy">
+                </figure>
+                <figure class="large" onclick="openLightbox(this)" data-caption="Cutting and pasting by hand on the prints for what I feel is a stronger image.">
+                    <img src="process/collage-photoshop/3_collage.webp" width="1600" height="1268" alt="A low-angle view of the collage, with the cut-out figure of a man in a boat glued onto an earlier print." loading="lazy">
+                    <figcaption>Cutting and pasting by hand on the prints for what I feel is a stronger image.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Photoshop</h2>
+            <p class="subhead">From here, the image moves toward the painting.</p>
+            <div class="row">
+                <figure onclick="openLightbox(this)" data-caption="Scanned and adjusted in Photoshop.">
+                    <img src="process/collage-photoshop/4_photoshop.webp" width="1188" height="1188" alt="A color scan of the collage: a fisherman with his back to us, facing a moonlit sea." loading="lazy">
+                    <figcaption>Scanned and adjusted in Photoshop.</figcaption>
+                </figure>
+                <figure onclick="openLightbox(this)" data-caption="Black and white, divided into 24 tiles for printing on tissue.">
+                    <img src="process/collage-photoshop/5_bw_tiles.webp" width="1189" height="1189" alt="The same image in black and white, overlaid with a blue grid that divides it into 24 tiles." loading="lazy">
+                    <figcaption>Black and white, divided into 24 tiles for printing on tissue.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Tissue and glue</h2>
+            <div class="row">
+                <figure onclick="openLightbox(this)" data-caption="Printed on tissue and left overnight so the toner sets.">
+                    <img src="process/tissue-glue/1_tissue_lift.webp" width="1200" height="1600" alt="A hand lifts a printed tissue from a stack on the work table." loading="lazy">
+                    <figcaption>Printed on tissue and left overnight so the toner sets.</figcaption>
+                </figure>
+                <figure onclick="openLightbox(this)" data-caption="Fitting all 24 tiles before gluing.">
+                    <img src="process/tissue-glue/2_dry_fit.webp" width="1266" height="1600" alt="A gessoed panel on the studio table with all 24 tissue tiles dry-fitted in place, before gluing." loading="lazy">
+                    <figcaption>Fitting all 24 tiles before gluing.</figcaption>
+                </figure>
+                <figure onclick="openLightbox(this)" data-caption="Gluing down one row at a time.">
+                    <img src="process/tissue-glue/3_gluing_row.webp" width="1600" height="1200" alt="One row of tissue glued down on a white panel, with a foam brush resting in a dish of glue." loading="lazy">
+                    <figcaption>Gluing down one row at a time.</figcaption>
+                </figure>
+                <figure onclick="openLightbox(this)" data-caption="On the easel, ready for paint.">
+                    <img src="process/tissue-glue/4_easel.webp" width="1200" height="1600" alt="The finished panel standing upright on a wooden easel, ready for paint." loading="lazy">
+                    <figcaption>On the easel, ready for paint.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <p class="closing">Next: painting in acrylic and varnish. Coming soon.</p>
+    </div>
+
+    <div id="lightbox" class="lightbox" onclick="if(event.target === this) closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopImmediatePropagation()">
+            <span class="close" onclick="closeLightbox()">×</span>
+            <img id="lightbox-image" src="" alt="">
+            <div id="lightbox-info"></div>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            const view = document.getElementById('lightbox-image');
+            view.src = img.currentSrc || img.src;
+            view.alt = img.alt;
+            document.getElementById('lightbox-info').textContent = el.getAttribute('data-caption') || '';
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+    <footer class="site-footer">
+        <p>Prints available from <a href="https://www.pictorem.com/gallery/James.Peter.Corp" target="_blank" rel="noopener noreferrer">Pictorem</a> · <a href="https://fineartamerica.com/profiles/james-corp" target="_blank" rel="noopener noreferrer">Fine Art America</a><br>
+        <a href="https://x.com/JamesPCorp1" target="_blank" rel="noopener noreferrer">Follow on X</a></p>
+    </footer>
+</body>
+</html>
