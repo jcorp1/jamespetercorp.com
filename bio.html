@@ -20,10 +20,10 @@
             text-align: center; 
             padding: 80px 20px 60px; 
         }
-        .banner-title { margin: 0; font-size: 3em; font-weight: bold; }
+        .banner-title { margin: 0; font-size: clamp(1.7em, 7.6vw, 3em); font-weight: bold; line-height: 1.15; }
         h1 { font-size: 1.5em; margin: 0.83em 0; font-weight: bold; }
         p.tagline { font-size: 1.4em; margin: 15px 0 0; }
-        p.place-line { font-size: 1.15em; margin: 6px 0 0; }
+        p.place-line { font-size: 1.15em; margin: 6px auto 0; max-width: 36em; line-height: 1.45; padding: 0 8px; }
         nav { 
             background: #2c2115; 
             padding: 15px 0; 
@@ -38,8 +38,13 @@
             margin: 0 18px; 
             text-decoration: none; 
             font-weight: bold; 
+            white-space: nowrap; 
         }
         nav a:hover { color: #e6d5b8; }
+        @media (max-width: 1100px) {
+            nav { padding: 12px 8px; line-height: 1.4; }
+            nav a { display: inline-block; margin: 6px 10px; }
+        }
         .section { padding: 60px 20px; max-width: 900px; margin: 0 auto; }
         .bio-text { font-size: 1.15em; line-height: 1.8; }
         footer.site-footer { text-align: center; padding: 8px 20px 40px; font-size: 0.95em; color: #555; }
@@ -79,18 +84,18 @@
 <body>
 
     <header>
-        <p class="banner-title">Nature-Inspired Visions</p>
-        <p class="tagline">Paintings by James P Corp</p>
-        <p class="place-line">an Artist in Ithaca, NY</p>
+        <p class="banner-title">James Peter Corp</p>
+        <p class="tagline">Painted, printed, carved.</p>
+        <p class="place-line">Deep water, night skies and wild bloom from an Ithaca studio.</p>
     </header>
 
     <nav>
         <a href="index.html">Home</a>
-        <a href="florals.html">Florals & Pollinators</a>
-        <a href="radiant.html">Radiant Layers</a>
-        <a href="fields.html">Fields & Horizons</a>
         <a href="sea.html">Call of the Sea</a>
+        <a href="florals.html">Florals & Pollinators</a>
+        <a href="fields.html">Fields & Horizons</a>
         <a href="relief.html">Relief</a>
+        <a href="radiant.html">Radiant Layers</a>
         <a href="bio.html">Bio</a>
         <a href="cv.html">CV</a>
         <a href="contact.html">Contact</a>
