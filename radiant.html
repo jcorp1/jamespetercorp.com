@@ -49,11 +49,31 @@
         }
         .section { padding: 60px 20px; max-width: 1280px; margin: 0 auto; }
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
-        .gallery { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
-            gap: 30px; 
-            margin-top: 40px; 
+        .hang-frame { container-type: inline-size; margin-top: 12px; }
+        .hang {
+            /* 8px per inch until the widest row would overflow; then the whole set shrinks together */
+            --inch: min(8px, (100cqi - 72px) / 98);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+        }
+        .hang-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 36px;
+            width: 100%;
+        }
+        .hang .painting {
+            flex: 0 0 auto;
+            width: calc(var(--w) * var(--inch));
+            max-width: 100%;
+            min-width: 0;
+        }
+        @media (max-width: 719px) {
+            .hang { --inch: min(8px, 94cqi / 48); }
+            .hang-row { flex-wrap: wrap; }
         }
         .painting { 
             background: white; 
@@ -64,7 +84,7 @@
             transition: transform 0.3s; 
         }
         .painting:hover { transform: scale(1.03); }
-        .painting img { width: 100%; height: auto; display: block; }
+        .painting img { width: 100%; height: auto; display: block; aspect-ratio: var(--w) / var(--h); object-fit: cover; }
         .caption { padding: 12px; text-align: center; font-weight: bold; }
         .lightbox { 
             display: none; 
@@ -129,32 +149,39 @@
             <p>Layered explorations created with my signature tissue paper process. These pieces capture shifting light, overlapping textures, and vibrant color interactions.</p>
         </div>
 
-        <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Beyond the Veil" data-size="30×46" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$4,550">
-                <img src="Beyond-the-Veil.webp" alt="Beyond the Veil – a layered mosaic of red, blue, and gold light by James Peter Corp">
-                <div class="caption">Beyond the Veil</div>
+                <div class="hang-frame">
+        <div class="hang">
+            <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Radiant Abyss" data-size="46×30" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$4,550" style="--w: 46; --h: 30">
+                    <img src="Radiant-Abyss.webp" alt="Radiant Abyss – a bright mosaic swirling into pink and blue by James Peter Corp">
+                    <div class="caption">Radiant Abyss</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Stormfall" data-size="48×32" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$4,850" style="--w: 48; --h: 32">
+                    <img src="Stormfall.webp" alt="Stormfall – a red and blue spiral of scratched color by James Peter Corp">
+                    <div class="caption">Stormfall</div>
+                </div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Fractured Horizon" data-size="32×23" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$2,850">
-                <img src="Fractured-Horizon.webp" alt="Fractured Horizon – broken bands of color across a bright field by James Peter Corp">
-                <div class="caption">Fractured Horizon</div>
+            <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Fractured Horizon" data-size="32×23" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$2,850" style="--w: 32; --h: 23">
+                    <img src="Fractured-Horizon.webp" alt="Fractured Horizon – broken bands of color across a bright field by James Peter Corp">
+                    <div class="caption">Fractured Horizon</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Beyond the Veil" data-size="30×46" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$4,550" style="--w: 30; --h: 46">
+                    <img src="Beyond-the-Veil.webp" alt="Beyond the Veil – a layered mosaic of red, blue, and gold light by James Peter Corp">
+                    <div class="caption">Beyond the Veil</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Golden Surge" data-size="36×24" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$3,250" style="--w: 36; --h: 24">
+                    <img src="Golden-Surge.webp" alt="Golden Surge – a sweeping arc of gold, pink, and blue by James Peter Corp">
+                    <div class="caption">Golden Surge</div>
+                </div>
             </div>
-            <!-- Swapped order: Library of Light now before Golden Surge -->
-            <div class="painting" onclick="openLightbox(this)" data-title="Library of Light" data-size="24×36" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$3,250">
-                <img src="Library-of-Light.webp" alt="Library of Light – a grid of colored marks opening into white by James Peter Corp">
-                <div class="caption">Library of Light</div>
+            <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Library of Light" data-size="24×36" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$3,250" style="--w: 24; --h: 36">
+                    <img src="Library-of-Light.webp" alt="Library of Light – a grid of colored marks opening into white by James Peter Corp">
+                    <div class="caption">Library of Light</div>
+                </div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Golden Surge" data-size="36×24" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$3,250">
-                <img src="Golden-Surge.webp" alt="Golden Surge – a sweeping arc of gold, pink, and blue by James Peter Corp">
-                <div class="caption">Golden Surge</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Radiant Abyss" data-size="46×30" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$4,550">
-                <img src="Radiant-Abyss.webp" alt="Radiant Abyss – a bright mosaic swirling into pink and blue by James Peter Corp">
-                <div class="caption">Radiant Abyss</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Stormfall" data-size="48×32" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$4,850">
-                <img src="Stormfall.webp" alt="Stormfall – a red and blue spiral of scratched color by James Peter Corp">
-                <div class="caption">Stormfall</div>
-            </div>
+        </div>
         </div>
     </div>
 

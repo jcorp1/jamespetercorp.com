@@ -49,11 +49,31 @@
         }
         .section { padding: 60px 20px; max-width: 1280px; margin: 0 auto; }
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
-        .gallery { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
-            gap: 30px; 
-            margin-top: 40px; 
+        .hang-frame { container-type: inline-size; margin-top: 12px; }
+        .hang {
+            /* 8px per inch until the widest row would overflow; then the whole set shrinks together */
+            --inch: min(8px, (100cqi - 72px) / 60);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+        }
+        .hang-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 36px;
+            width: 100%;
+        }
+        .hang .painting {
+            flex: 0 0 auto;
+            width: calc(var(--w) * var(--inch));
+            max-width: 100%;
+            min-width: 0;
+        }
+        @media (max-width: 719px) {
+            .hang { --inch: min(8px, 94cqi / 20); }
+            .hang-row { flex-wrap: wrap; }
         }
         .painting { 
             background: white; 
@@ -64,7 +84,7 @@
             transition: transform 0.3s; 
         }
         .painting:hover { transform: scale(1.03); }
-        .painting img { width: 100%; height: auto; display: block; }
+        .painting img { width: 100%; height: auto; display: block; aspect-ratio: var(--w) / var(--h); object-fit: cover; }
         .caption { padding: 12px; text-align: center; font-weight: bold; }
         .lightbox { 
             display: none; 
@@ -129,27 +149,33 @@
             <p>Archival pigment print on tissue over 3D-printed relief tiles, with acrylic. These works carry the layered tissue process into physical relief.</p>
         </div>
 
-        <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Solstice" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
-                <img src="Solstice.webp" alt="Solstice – a sunflower and a bee before a dark sun by James Peter Corp">
-                <div class="caption">Solstice</div>
+                <div class="hang-frame">
+        <div class="hang">
+            <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Solstice" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic" style="--w: 20; --h: 30">
+                    <img src="Solstice.webp" alt="Solstice – a sunflower and a bee before a dark sun by James Peter Corp">
+                    <div class="caption">Solstice</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="The Gathering" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic" style="--w: 20; --h: 30">
+                    <img src="The-Gathering.webp" alt="The Gathering – two bees among honeycomb flowers by James Peter Corp">
+                    <div class="caption">The Gathering</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Two Visitors" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic" style="--w: 20; --h: 30">
+                    <img src="Two-Visitors.webp" alt="Two Visitors – two bees on a large red flower by James Peter Corp">
+                    <div class="caption">Two Visitors</div>
+                </div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Gathering" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
-                <img src="The-Gathering.webp" alt="The Gathering – two bees among honeycomb flowers by James Peter Corp">
-                <div class="caption">The Gathering</div>
+            <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Golden Thread" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic" style="--w: 20; --h: 30">
+                    <img src="Golden-Thread.webp" alt="Golden Thread – poppies, gold lines, and a bee by James Peter Corp">
+                    <div class="caption">Golden Thread</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Seed Time" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic" style="--w: 20; --h: 30">
+                    <img src="Seed-Time.webp" alt="Seed Time – sunflowers hanging down a dark panel by James Peter Corp">
+                    <div class="caption">Seed Time</div>
+                </div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Two Visitors" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
-                <img src="Two-Visitors.webp" alt="Two Visitors – two bees on a large red flower by James Peter Corp">
-                <div class="caption">Two Visitors</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Golden Thread" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
-                <img src="Golden-Thread.webp" alt="Golden Thread – poppies, gold lines, and a bee by James Peter Corp">
-                <div class="caption">Golden Thread</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Seed Time" data-size="20×30" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$2,950" data-medium="Archival pigment print on tissue over 3D-printed relief tiles, with acrylic">
-                <img src="Seed-Time.webp" alt="Seed Time – sunflowers hanging down a dark panel by James Peter Corp">
-                <div class="caption">Seed Time</div>
-            </div>
+        </div>
         </div>
     </div>
 
