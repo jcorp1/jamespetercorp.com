@@ -49,11 +49,31 @@
         }
         .section { padding: 60px 20px; max-width: 1280px; margin: 0 auto; }
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
-        .gallery { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
-            gap: 30px; 
-            margin-top: 40px; 
+        .hang-frame { container-type: inline-size; margin-top: 12px; }
+        .hang {
+            /* 8px per inch until the widest row would overflow; then the whole set shrinks together */
+            --inch: min(8px, (100cqi - 72px) / 96);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+        }
+        .hang-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 36px;
+            width: 100%;
+        }
+        .hang .painting {
+            flex: 0 0 auto;
+            width: calc(var(--w) * var(--inch));
+            max-width: 100%;
+            min-width: 0;
+        }
+        @media (max-width: 719px) {
+            .hang { --inch: min(8px, 94cqi / 48); }
+            .hang-row { flex-wrap: wrap; }
         }
         .painting { 
             background: white; 
@@ -64,15 +84,18 @@
             transition: transform 0.3s; 
         }
         .painting:hover { transform: scale(1.03); }
-        .painting img { width: 100%; height: auto; display: block; }
+        .painting img { width: 100%; height: auto; display: block; aspect-ratio: var(--w) / var(--h); object-fit: cover; }
         .caption { padding: 12px; text-align: center; font-weight: bold; }
         .studio-feature { 
             margin: 40px 0; 
             text-align: center; 
         }
         .studio-feature img { 
-            max-width: 100%; 
+            display: block;
+            width: 100%;
+            max-width: 360px; 
             height: auto; 
+            margin: 0 auto;
             border-radius: 8px; 
             box-shadow: 0 8px 25px rgba(0,0,0,0.15); 
         }
@@ -145,43 +168,42 @@
             <p>Intimate observations of flowers in bloom and the essential work of pollinators. These paintings celebrate the delicate, life-giving relationship between blossom and bee — moments of color, light, and quiet interdependence.</p>
         </div>
 
-        <!-- Peterson Studio Photo -->
-        <div class="studio-feature">
-            <img src="peterson-florals.webp" 
-                 alt="Studio view at The Roger Tory Peterson Institute while working on the Florals & Pollinators series" 
-                 width="1200" 
-                 height="800">
-            <p class="caption">
-                Studio moment captured at The Roger Tory Peterson Institute while working on the Florals & Pollinators series. 
-                “The Last Pollen” continues to evolve — that quiet final act of the bloom.
-            </p>
+        <div class="hang-frame">
+        <div class="hang">
+            <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Crimson Cascade" data-size="24×36" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$3,200" style="--w: 24; --h: 36">
+                    <img src="Crimson-Cascade.webp" alt="Crimson Cascade – red and blue flowers with two bees by James Peter Corp">
+                    <div class="caption">Crimson Cascade</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Crimson Awakening" data-size="48×38" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$5,350" style="--w: 48; --h: 38">
+                    <img src="Crimson-Awakening.webp" alt="Crimson Awakening – red and violet blossoms on a dark ground by James Peter Corp">
+                    <div class="caption">Crimson Awakening</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="The Last Pollen" data-size="24×36" data-year="2025" data-avail="Available" data-price-kind="show" data-price="$3,200" data-show="SOAG Annual Juried Show" data-show-url="https://soagithaca.org/2026-annual-juried-show-awards/" data-show-through="December 27" style="--w: 24; --h: 36">
+                    <img src="The-Last-Pollen.webp" alt="The Last Pollen – a bee above a red bloom inside a golden arc by James Peter Corp">
+                    <div class="caption">The Last Pollen</div>
+                </div>
+            </div>
+            <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Guardians of the Bloom" data-size="18×24" data-year="2025" data-avail="Sold" data-price-kind="sold" style="--w: 18; --h: 24">
+                    <img src="Guardians-of-the-Bloom.webp" alt="Guardians of the Bloom – bees around a pale flower with a red center by James Peter Corp">
+                    <div class="caption">Guardians of the Bloom</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Sunlit Convergence" data-size="18×24" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$1,800" style="--w: 18; --h: 24">
+                    <img src="Sunlit-Convergence.webp" alt="Sunlit Convergence – a bee on a pale petal beside an orange bloom by James Peter Corp">
+                    <div class="caption">Sunlit Convergence</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Keeper of the Bloom" data-size="18×24" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$1,800" style="--w: 18; --h: 24">
+                    <img src="Keeper-of-the-Bloom.webp" alt="Keeper of the Bloom – a bee on a red flower with a honeycomb center by James Peter Corp">
+                    <div class="caption">Keeper of the Bloom</div>
+                </div>
+            </div>
+        </div>
         </div>
 
-        <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Crimson Awakening" data-size="48×38" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$5,350">
-                <img src="Crimson-Awakening.webp" alt="Crimson Awakening – red and violet blossoms on a dark ground by James Peter Corp">
-                <div class="caption">Crimson Awakening</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Guardians of the Bloom" data-size="18×24" data-year="2025" data-avail="Sold" data-price-kind="sold">
-                <img src="Guardians-of-the-Bloom.webp" alt="Guardians of the Bloom – bees around a pale flower with a red center by James Peter Corp">
-                <div class="caption">Guardians of the Bloom</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Sunlit Convergence" data-size="18×24" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$1,800">
-                <img src="Sunlit-Convergence.webp" alt="Sunlit Convergence – a bee on a pale petal beside an orange bloom by James Peter Corp">
-                <div class="caption">Sunlit Convergence</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Crimson Cascade" data-size="24×36" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$3,200">
-                <img src="Crimson-Cascade.webp" alt="Crimson Cascade – red and blue flowers with two bees by James Peter Corp">
-                <div class="caption">Crimson Cascade</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Keeper of the Bloom" data-size="18×24" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$1,800">
-                <img src="Keeper-of-the-Bloom.webp" alt="Keeper of the Bloom – a bee on a red flower with a honeycomb center by James Peter Corp">
-                <div class="caption">Keeper of the Bloom</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Last Pollen" data-size="24×36" data-year="2025" data-avail="Available" data-price-kind="show" data-price="$3,200" data-show="SOAG Annual Juried Show" data-show-url="https://soagithaca.org/2026-annual-juried-show-awards/" data-show-through="December 27">
-                <img src="The-Last-Pollen.webp" alt="The Last Pollen – a bee above a red bloom inside a golden arc by James Peter Corp">
-                <div class="caption">The Last Pollen</div>
-            </div>
+        <div class="studio-feature">
+            <img src="peterson-florals.webp" alt="Studio view at The Roger Tory Peterson Institute while working on the Florals & Pollinators series">
+            <p class="caption">Studio moment at the Roger Tory Peterson Institute.</p>
         </div>
     </div>
 
