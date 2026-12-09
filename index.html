@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="google-site-verification" content="qN7a-kHHNZIUCvLxbcq5y62Dqcj-jOa4LD1lBiOEERI" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>James Peter Corp – Artist, Ithaca NY | Nature-Inspired Art</title>
-    <meta name="description" content="Original paintings by James Peter Corp, an Ithaca, NY artist: florals and pollinators, fields, the sea, and textured tissue-relief works. Prints available.">
+    <title>James Peter Corp – Artist, Ithaca NY | Painted, printed, carved</title>
+    <meta name="description" content="Original paintings by James Peter Corp, an Ithaca, NY artist: the sea, florals and pollinators, fields, and textured tissue-relief works. Prints available.">
     <link rel="canonical" href="https://jamespetercorp.com/">
-    <meta property="og:title" content="James Peter Corp – Artist, Ithaca NY | Nature-Inspired Art">
-    <meta property="og:description" content="Original paintings by James Peter Corp, an Ithaca, NY artist: florals and pollinators, fields, the sea, and textured tissue-relief works. Prints available.">
+    <meta property="og:title" content="James Peter Corp – Artist, Ithaca NY | Painted, printed, carved">
+    <meta property="og:description" content="Original paintings by James Peter Corp, an Ithaca, NY artist: the sea, florals and pollinators, fields, and textured tissue-relief works. Prints available.">
     <meta property="og:url" content="https://jamespetercorp.com/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://jamespetercorp.com/Crimson-Awakening.webp">
@@ -23,10 +23,10 @@
             text-align: center; 
             padding: 80px 20px 60px; 
         }
-        .banner-title { margin: 0; font-size: 3em; font-weight: bold; }
+        .banner-title { margin: 0; font-size: clamp(1.7em, 7.6vw, 3em); font-weight: bold; line-height: 1.15; }
         h1 { font-size: 1.5em; margin: 0.83em 0; font-weight: bold; }
         p.tagline { font-size: 1.4em; margin: 15px 0 0; }
-        p.place-line { font-size: 1.15em; margin: 6px 0 0; }
+        p.place-line { font-size: 1.15em; margin: 6px auto 0; max-width: 36em; line-height: 1.45; padding: 0 8px; }
         nav { 
             background: #2c2115; 
             padding: 15px 0; 
@@ -41,15 +41,30 @@
             margin: 0 18px; 
             text-decoration: none; 
             font-weight: bold; 
+            white-space: nowrap; 
         }
         nav a:hover { color: #e6d5b8; }
+        @media (max-width: 1100px) {
+            nav { padding: 12px 8px; line-height: 1.4; }
+            nav a { display: inline-block; margin: 6px 10px; }
+        }
         .section { padding: 60px 20px; max-width: 1280px; margin: 0 auto; }
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
         .gallery { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
-            gap: 30px; 
-            margin-top: 40px; 
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 28px 36px;
+            margin-top: 12px;
+            container-type: inline-size;
+        }
+        .gallery .painting {
+            flex: 0 0 auto;
+            /* 8px per inch on a wide screen; the whole set shrinks together so a 60-inch width still fits the column */
+            width: calc(var(--w) * min(8px, 94cqi / 60));
+            max-width: 100%;
+            min-width: 0;
         }
         .painting { 
             background: white; 
@@ -60,7 +75,8 @@
             transition: transform 0.3s; 
         }
         .painting:hover { transform: scale(1.03); }
-        .painting img { width: 100%; height: auto; display: block; }
+        a.painting { color: inherit; text-decoration: none; display: block; }
+        .painting img { width: 100%; height: auto; display: block; aspect-ratio: var(--w) / var(--h); object-fit: cover; }
         .caption { padding: 12px; text-align: center; font-weight: bold; }
         .lightbox { 
             display: none; 
@@ -131,18 +147,18 @@
 <body>
 
     <header>
-        <p class="banner-title">Nature-Inspired Visions</p>
-        <p class="tagline">Paintings by James P Corp</p>
-        <p class="place-line">an Artist in Ithaca, NY</p>
+        <p class="banner-title">James Peter Corp</p>
+        <p class="tagline">Painted, printed, carved.</p>
+        <p class="place-line">Deep water, night skies and wild bloom from an Ithaca studio.</p>
     </header>
 
     <nav>
         <a href="index.html">Home</a>
-        <a href="florals.html">Florals & Pollinators</a>
-        <a href="radiant.html">Radiant Layers</a>
-        <a href="fields.html">Fields & Horizons</a>
         <a href="sea.html">Call of the Sea</a>
+        <a href="florals.html">Florals & Pollinators</a>
+        <a href="fields.html">Fields & Horizons</a>
         <a href="relief.html">Relief</a>
+        <a href="radiant.html">Radiant Layers</a>
         <a href="bio.html">Bio</a>
         <a href="cv.html">CV</a>
         <a href="contact.html">Contact</a>
@@ -151,36 +167,36 @@
     <div class="section">
         <div class="intro">
             <h1>Welcome</h1>
-            <p>These paintings explore the beauty, wonder, and quiet power of the natural world — from intimate florals and pollinators to expansive fields, radiant layered abstracts, and the enduring call of the sea.</p>
+            <p>These paintings explore the beauty, wonder, and quiet power of the natural world — from the enduring call of the sea to intimate florals and pollinators, expansive fields, relief, and radiant layered abstracts.</p>
             <p>Click any section in the menu above to explore the galleries.</p>
         </div>
 
         <!-- Teaser gallery on Home - 6 images -->
         <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Crimson Awakening" data-price-kind="available" data-price="$5,350">
-                <img src="Crimson-Awakening.webp" alt="Crimson Awakening – red and violet blossoms on a dark ground by James Peter Corp">
-                <div class="caption">Crimson Awakening</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Guardians of the Bloom" data-price-kind="sold" data-avail="Sold">
-                <img src="Guardians-of-the-Bloom.webp" alt="Guardians of the Bloom – bees around a pale flower with a red center by James Peter Corp">
-                <div class="caption">Guardians of the Bloom</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Last Pollen" data-price-kind="show" data-price="$3,200" data-show="SOAG Annual Juried Show" data-show-url="https://soagithaca.org/2026-annual-juried-show-awards/" data-show-through="December 27">
+            <a class="painting" href="sea.html" style="--w: 36; --h: 36">
+                <img src="Crossing-Over.webp" alt="A lone figure stands on a red shore before a dark doorway as waves surge under a starry night sky with a full moon.">
+                <div class="caption">Crossing Over</div>
+            </a>
+            <a class="painting" href="sea.html" style="--w: 48; --h: 36">
+                <img src="Starfall.webp" alt="Starfall – a lone figure on a gold path under a star-filled sky by James Peter Corp">
+                <div class="caption">Starfall</div>
+            </a>
+            <a class="painting" href="florals.html" style="--w: 24; --h: 36">
                 <img src="The-Last-Pollen.webp" alt="The Last Pollen – a bee above a red bloom inside a golden arc by James Peter Corp">
                 <div class="caption">The Last Pollen</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-price-kind="available" data-price="$5,350">
-                <img src="Final-Passage.webp" alt="Final Passage – a figure in a doorway and a boat by the sea by James Peter Corp">
-                <div class="caption">Final Passage</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Stormfall" data-price-kind="available" data-price="$4,850">
-                <img src="Stormfall.webp" alt="Stormfall – a red and blue spiral of scratched color by James Peter Corp">
-                <div class="caption">Stormfall</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Memory of the Meadow" data-price-kind="available" data-price="$7,100">
+            </a>
+            <a class="painting" href="fields.html" style="--w: 60; --h: 48">
                 <img src="Memory-of-the-Meadow.webp" alt="Memory of the Meadow – a weathered blue barn in a flowered field by James Peter Corp">
                 <div class="caption">Memory of the Meadow</div>
-            </div>
+            </a>
+            <a class="painting" href="relief.html" style="--w: 20; --h: 30">
+                <img src="The-Gathering.webp" alt="The Gathering – two bees among honeycomb flowers by James Peter Corp">
+                <div class="caption">The Gathering</div>
+            </a>
+            <a class="painting" href="radiant.html" style="--w: 24; --h: 36">
+                <img src="Library-of-Light.webp" alt="Library of Light – a grid of colored marks opening into white by James Peter Corp">
+                <div class="caption">Library of Light</div>
+            </a>
         </div>
     </div>
 
