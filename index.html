@@ -65,6 +65,7 @@
             transition: transform 0.3s; 
         }
         .painting:hover { transform: scale(1.03); }
+        a.painting { color: inherit; text-decoration: none; display: block; }
         .painting img { width: 100%; height: auto; display: block; }
         .caption { padding: 12px; text-align: center; font-weight: bold; }
         .lightbox { 
@@ -162,30 +163,30 @@
 
         <!-- Teaser gallery on Home - 6 images -->
         <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="Crimson Awakening" data-price-kind="available" data-price="$5,350">
-                <img src="Crimson-Awakening.webp" alt="Crimson Awakening – red and violet blossoms on a dark ground by James Peter Corp">
-                <div class="caption">Crimson Awakening</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Guardians of the Bloom" data-price-kind="sold" data-avail="Sold">
-                <img src="Guardians-of-the-Bloom.webp" alt="Guardians of the Bloom – bees around a pale flower with a red center by James Peter Corp">
-                <div class="caption">Guardians of the Bloom</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Last Pollen" data-price-kind="show" data-price="$3,200" data-show="SOAG Annual Juried Show" data-show-url="https://soagithaca.org/2026-annual-juried-show-awards/" data-show-through="December 27">
+            <a class="painting" href="sea.html">
+                <img src="Crossing-Over.webp" alt="A lone figure stands on a red shore before a dark doorway as waves surge under a starry night sky with a full moon.">
+                <div class="caption">Crossing Over</div>
+            </a>
+            <a class="painting" href="sea.html">
+                <img src="Starfall.webp" alt="Starfall – a lone figure on a gold path under a star-filled sky by James Peter Corp">
+                <div class="caption">Starfall</div>
+            </a>
+            <a class="painting" href="florals.html">
                 <img src="The-Last-Pollen.webp" alt="The Last Pollen – a bee above a red bloom inside a golden arc by James Peter Corp">
                 <div class="caption">The Last Pollen</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-price-kind="available" data-price="$5,350">
-                <img src="Final-Passage.webp" alt="Final Passage – a figure in a doorway and a boat by the sea by James Peter Corp">
-                <div class="caption">Final Passage</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Stormfall" data-price-kind="available" data-price="$4,850">
-                <img src="Stormfall.webp" alt="Stormfall – a red and blue spiral of scratched color by James Peter Corp">
-                <div class="caption">Stormfall</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Memory of the Meadow" data-price-kind="available" data-price="$7,100">
+            </a>
+            <a class="painting" href="fields.html">
                 <img src="Memory-of-the-Meadow.webp" alt="Memory of the Meadow – a weathered blue barn in a flowered field by James Peter Corp">
                 <div class="caption">Memory of the Meadow</div>
-            </div>
+            </a>
+            <a class="painting" href="relief.html">
+                <img src="The-Gathering.webp" alt="The Gathering – two bees among honeycomb flowers by James Peter Corp">
+                <div class="caption">The Gathering</div>
+            </a>
+            <a class="painting" href="radiant.html">
+                <img src="Library-of-Light.webp" alt="Library of Light – a grid of colored marks opening into white by James Peter Corp">
+                <div class="caption">Library of Light</div>
+            </a>
         </div>
     </div>
 
