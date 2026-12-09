@@ -51,8 +51,8 @@
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
         .hang-frame { container-type: inline-size; margin-top: 12px; }
         .hang {
-            /* 8px per inch until the widest row would overflow; then the whole set shrinks together */
-            --inch: min(8px, (100cqi - 72px) / 60);
+            /* 12px per inch on this page; the row still shrinks together if it would overflow */
+            --inch: min(12px, (100cqi - 72px) / 60);
             display: flex;
             flex-direction: column;
             align-items: center;
