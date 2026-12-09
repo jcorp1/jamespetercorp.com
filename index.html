@@ -51,10 +51,20 @@
         .section { padding: 60px 20px; max-width: 1280px; margin: 0 auto; }
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
         .gallery { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
-            gap: 30px; 
-            margin-top: 40px; 
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 28px 36px;
+            margin-top: 12px;
+            container-type: inline-size;
+        }
+        .gallery .painting {
+            flex: 0 0 auto;
+            /* 8px per inch on a wide screen; the whole set shrinks together so a 60-inch width still fits the column */
+            width: calc(var(--w) * min(8px, 94cqi / 60));
+            max-width: 100%;
+            min-width: 0;
         }
         .painting { 
             background: white; 
@@ -66,7 +76,7 @@
         }
         .painting:hover { transform: scale(1.03); }
         a.painting { color: inherit; text-decoration: none; display: block; }
-        .painting img { width: 100%; height: auto; display: block; }
+        .painting img { width: 100%; height: auto; display: block; aspect-ratio: var(--w) / var(--h); object-fit: cover; }
         .caption { padding: 12px; text-align: center; font-weight: bold; }
         .lightbox { 
             display: none; 
@@ -163,27 +173,27 @@
 
         <!-- Teaser gallery on Home - 6 images -->
         <div class="gallery">
-            <a class="painting" href="sea.html">
+            <a class="painting" href="sea.html" style="--w: 36; --h: 36">
                 <img src="Crossing-Over.webp" alt="A lone figure stands on a red shore before a dark doorway as waves surge under a starry night sky with a full moon.">
                 <div class="caption">Crossing Over</div>
             </a>
-            <a class="painting" href="sea.html">
+            <a class="painting" href="sea.html" style="--w: 48; --h: 36">
                 <img src="Starfall.webp" alt="Starfall – a lone figure on a gold path under a star-filled sky by James Peter Corp">
                 <div class="caption">Starfall</div>
             </a>
-            <a class="painting" href="florals.html">
+            <a class="painting" href="florals.html" style="--w: 24; --h: 36">
                 <img src="The-Last-Pollen.webp" alt="The Last Pollen – a bee above a red bloom inside a golden arc by James Peter Corp">
                 <div class="caption">The Last Pollen</div>
             </a>
-            <a class="painting" href="fields.html">
+            <a class="painting" href="fields.html" style="--w: 60; --h: 48">
                 <img src="Memory-of-the-Meadow.webp" alt="Memory of the Meadow – a weathered blue barn in a flowered field by James Peter Corp">
                 <div class="caption">Memory of the Meadow</div>
             </a>
-            <a class="painting" href="relief.html">
+            <a class="painting" href="relief.html" style="--w: 20; --h: 30">
                 <img src="The-Gathering.webp" alt="The Gathering – two bees among honeycomb flowers by James Peter Corp">
                 <div class="caption">The Gathering</div>
             </a>
-            <a class="painting" href="radiant.html">
+            <a class="painting" href="radiant.html" style="--w: 24; --h: 36">
                 <img src="Library-of-Light.webp" alt="Library of Light – a grid of colored marks opening into white by James Peter Corp">
                 <div class="caption">Library of Light</div>
             </a>
