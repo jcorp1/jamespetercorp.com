@@ -49,11 +49,31 @@
         }
         .section { padding: 60px 20px; max-width: 1280px; margin: 0 auto; }
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
-        .gallery { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
-            gap: 30px; 
-            margin-top: 40px; 
+        .hang-frame { container-type: inline-size; margin-top: 12px; }
+        .hang {
+            /* 8px per inch until the top row of three would overflow; then the whole set shrinks together */
+            --inch: min(8px, (100cqi - 72px) / 108);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+        }
+        .hang-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 36px;
+            width: 100%;
+        }
+        .hang .painting {
+            flex: 0 0 auto;
+            width: calc(var(--w) * var(--inch));
+            max-width: 100%;
+            min-width: 0;
+        }
+        @media (max-width: 719px) {
+            .hang { --inch: min(8px, 94cqi / 52); }
+            .hang-row { flex-wrap: wrap; }
         }
         .painting { 
             background: white; 
@@ -64,7 +84,7 @@
             transition: transform 0.3s; 
         }
         .painting:hover { transform: scale(1.03); }
-        .painting img { width: 100%; height: auto; display: block; }
+        .painting img { width: 100%; height: auto; display: block; aspect-ratio: var(--w) / var(--h); object-fit: cover; }
         .caption { padding: 12px; text-align: center; font-weight: bold; }
         .lightbox { 
             display: none; 
@@ -129,27 +149,33 @@
             <p>A personal series meditating on endurance, persistence, and the pull of the water. Inspired by a lifetime near the sea and small boats, these paintings explore facing the unknown with resilience and wonder.</p>
         </div>
 
-        <div class="gallery">
-            <div class="painting" onclick="openLightbox(this)" data-title="The Call Remains" data-size="24×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$3,250">
+        <div class="hang-frame">
+        <div class="hang">
+            <div class="hang-row">
+            <div class="painting" onclick="openLightbox(this)" data-title="The Call Remains" data-size="24×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$3,250" style="--w: 24; --h: 36">
                 <img src="The-Call-Remains.webp" alt="The Call Remains – a figure on a pier beside a boat and rough water by James Peter Corp">
                 <div class="caption">The Call Remains</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Crossing Over" data-size="36×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$4,200">
-                <img src="Crossing-Over.webp" alt="A lone figure stands on a red shore before a dark doorway as waves surge under a starry night sky with a full moon.">
-                <div class="caption">Crossing Over</div>
-            </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="The Crossing" data-size="48×60" data-year="2026" data-avail="Available" data-price-kind="show" data-price="$7,100" data-show="CSMA Community Art Show" data-show-url="https://csma-ithaca.org/" data-show-through="January 26">
+            <div class="painting" onclick="openLightbox(this)" data-title="The Crossing" data-size="48×60" data-year="2026" data-avail="Available" data-price-kind="show" data-price="$7,100" data-show="CSMA Community Art Show" data-show-url="https://csma-ithaca.org/" data-show-through="January 26" style="--w: 48; --h: 60">
                 <img src="The-Crossing.webp" alt="The Crossing – a figure facing a boat in heavy waves by James Peter Corp">
                 <div class="caption">The Crossing</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Starfall" data-size="48×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$5,200">
+            <div class="painting" onclick="openLightbox(this)" data-title="Crossing Over" data-size="36×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$4,200" style="--w: 36; --h: 36">
+                <img src="Crossing-Over.webp" alt="A lone figure stands on a red shore before a dark doorway as waves surge under a starry night sky with a full moon.">
+                <div class="caption">Crossing Over</div>
+            </div>
+            </div>
+            <div class="hang-row">
+            <div class="painting" onclick="openLightbox(this)" data-title="Starfall" data-size="48×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$5,200" style="--w: 48; --h: 36">
                 <img src="Starfall.webp" alt="Starfall – a lone figure on a gold path under a star-filled sky by James Peter Corp">
                 <div class="caption">Starfall</div>
             </div>
-            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-size="52×34" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$5,350">
+            <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-size="52×34" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$5,350" style="--w: 52; --h: 34">
                 <img src="Final-Passage.webp" alt="Final Passage – a figure in a doorway and a boat by the sea by James Peter Corp">
                 <div class="caption">Final Passage</div>
             </div>
+            </div>
+        </div>
         </div>
     </div>
 
