@@ -52,7 +52,7 @@
         .hang-frame { container-type: inline-size; margin-top: 12px; }
         .hang {
             /* 8px per inch until the widest row would overflow; then the whole set shrinks together */
-            --inch: min(8px, (100cqi - 72px) / 146);
+            --inch: min(8px, (100cqi - 36px) / 122);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -71,14 +71,8 @@
             max-width: 100%;
             min-width: 0;
         }
-        @media (min-width: 720px) {
-            .flank-left { order: 1; }
-            .lead { order: 2; }
-            .flank-right { order: 3; }
-        }
         @media (max-width: 719px) {
             .hang { --inch: min(8px, 94cqi / 62); }
-            .flank-left, .lead, .flank-right { order: 0; }
             .hang-row { flex-wrap: wrap; }
         }
         .painting { 
@@ -158,37 +152,33 @@
                 <div class="hang-frame">
         <div class="hang">
             <div class="hang-row">
-    <div class="painting lead" onclick="openLightbox(this)" data-title="Memory of the Meadow" data-size="60×48" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$7,100" style="--w: 60; --h: 48">
+    <div class="painting" onclick="openLightbox(this)" data-title="Memory of the Meadow" data-size="60×48" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$7,100" style="--w: 60; --h: 48">
                     <img src="Memory-of-the-Meadow.webp" alt="Memory of the Meadow – a weathered blue barn in a flowered field by James Peter Corp">
                     <div class="caption">Memory of the Meadow</div>
                 </div>
-    <div class="painting flank-left" onclick="openLightbox(this)" data-title="Meadow Mist" data-size="36×24" data-year="2026" data-avail="Sold" data-price-kind="sold" style="--w: 36; --h: 24">
-                    <img src="meadow-mist.webp" alt="Meadow Mist – reeds and pale flowers in a misty field by James Peter Corp">
-                    <div class="caption">Meadow Mist</div>
-                </div>
-    <div class="painting flank-right" onclick="openLightbox(this)" data-title="Golden Harvest Dawn" data-size="50×30" data-year="2019" data-avail="Available" data-price-kind="available" data-price="$4,850" style="--w: 50; --h: 30">
-                    <img src="Golden-Harvest-Dawn.webp" alt="Golden Harvest Dawn – a gold field and pale trees under a dark sky by James Peter Corp">
-                    <div class="caption">Golden Harvest Dawn</div>
-                </div>
-            </div>
-            <div class="hang-row">
     <div class="painting" onclick="openLightbox(this)" data-title="Spectral Canopy" data-size="60×48" data-year="2024" data-avail="Available" data-price-kind="available" data-price="$7,100" style="--w: 60; --h: 48">
                     <img src="Spectral-Canopy.webp" alt="Spectral Canopy – trees in dotted color under a sunset sky by James Peter Corp">
                     <div class="caption">Spectral Canopy</div>
                 </div>
+            </div>
+            <div class="hang-row">
     <div class="painting" onclick="openLightbox(this)" data-title="Blue Horizon Field" data-size="62×39" data-year="2016" data-avail="Available" data-price-kind="available" data-price="$5,500" style="--w: 62; --h: 39">
                     <img src="Blue-Horizon-Field.webp" alt="Blue Horizon Field – a blue field under a green horizon by James Peter Corp">
                     <div class="caption">Blue Horizon Field</div>
                 </div>
-            </div>
-            <div class="hang-row">
     <div class="painting" onclick="openLightbox(this)" data-title="Orchard Path" data-size="60×38" data-year="2016" data-avail="Available" data-price-kind="available" data-price="$6,300" style="--w: 60; --h: 38">
                     <img src="Orchard-Path.webp" alt="Orchard Path – a path through rows of blossoming trees by James Peter Corp">
                     <div class="caption">Orchard Path</div>
                 </div>
+            </div>
+            <div class="hang-row">
     <div class="painting" onclick="openLightbox(this)" data-title="Cotton Mist" data-size="60×38" data-year="2017" data-avail="Available" data-price-kind="available" data-price="$6,300" style="--w: 60; --h: 38">
                     <img src="Cotton-Mist.webp" alt="Cotton Mist – pale cotton plants against a light sky by James Peter Corp">
                     <div class="caption">Cotton Mist</div>
+                </div>
+    <div class="painting" onclick="openLightbox(this)" data-title="Golden Harvest Dawn" data-size="50×30" data-year="2019" data-avail="Available" data-price-kind="available" data-price="$4,850" style="--w: 50; --h: 30">
+                    <img src="Golden-Harvest-Dawn.webp" alt="Golden Harvest Dawn – a gold field and pale trees under a dark sky by James Peter Corp">
+                    <div class="caption">Golden Harvest Dawn</div>
                 </div>
             </div>
             <div class="hang-row">
@@ -198,6 +188,10 @@
                 </div>
             </div>
             <div class="hang-row">
+    <div class="painting" onclick="openLightbox(this)" data-title="Meadow Mist" data-size="36×24" data-year="2026" data-avail="Sold" data-price-kind="sold" style="--w: 36; --h: 24">
+                    <img src="meadow-mist.webp" alt="Meadow Mist – reeds and pale flowers in a misty field by James Peter Corp">
+                    <div class="caption">Meadow Mist</div>
+                </div>
     <div class="painting" onclick="openLightbox(this)" data-title="Labyrinth Path" data-size="18×24" data-year="2025" data-avail="Available" data-price-kind="available" data-price="$1,200" style="--w: 18; --h: 24">
                     <img src="Labyrinth-Path.webp" alt="Labyrinth Path – a patterned path beside trees and a dark doorway by James Peter Corp">
                     <div class="caption">Labyrinth Path</div>
