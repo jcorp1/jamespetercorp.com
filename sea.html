@@ -51,8 +51,8 @@
         .intro { max-width: 900px; margin: 0 auto 60px; text-align: center; font-size: 1.15em; }
         .hang-frame { container-type: inline-size; margin-top: 12px; }
         .hang {
-            /* 8px per inch until the top row of three would overflow; then the whole set shrinks together */
-            --inch: min(8px, (100cqi - 72px) / 108);
+            /* 8px per inch until the wider row of three would overflow; then the whole set shrinks together */
+            --inch: min(8px, (100cqi - 72px) / 136);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -138,6 +138,7 @@
         <a href="fields.html">Fields & Horizons</a>
         <a href="relief.html">Relief</a>
         <a href="radiant.html">Radiant Layers</a>
+        <a href="process.html">Process</a>
         <a href="bio.html">Bio</a>
         <a href="cv.html">CV</a>
         <a href="contact.html">Contact</a>
@@ -173,6 +174,10 @@
             <div class="painting" onclick="openLightbox(this)" data-title="Final Passage" data-size="52×34" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$5,350" style="--w: 52; --h: 34">
                 <img src="Final-Passage.webp" alt="Final Passage – a figure in a doorway and a boat by the sea by James Peter Corp">
                 <div class="caption">Final Passage</div>
+            </div>
+            <div class="painting" onclick="openLightbox(this)" data-title="Moon Passage" data-size="36×36" data-year="2026" data-avail="Available" data-price-kind="available" data-price="$4,200" style="--w: 36; --h: 36">
+                <img src="Moon-Passage.webp" alt="Moon Passage – a lone figure rowing a small boat toward a moonlit opening in dark waves by James Peter Corp">
+                <div class="caption">Moon Passage</div>
             </div>
             </div>
         </div>
