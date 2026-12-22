@@ -114,11 +114,41 @@
             text-align: center;
             color: #555;
             font-size: 1.05em;
-            margin: 56px auto 0;
+            margin: 18px auto 0;
             max-width: 36em;
         }
         .closing a { color: #2c2115; }
         .closing a:hover { color: #5c4a2e; }
+        .finale {
+            margin-top: 88px;
+            padding-top: 64px;
+            border-top: 1px solid #d9cfc0;
+            text-align: center;
+        }
+        .finale figure.gallery-piece {
+            width: min(100%, 800px);
+            margin: 0 auto;
+            padding: 0;
+            background: transparent;
+            border-radius: 2px;
+            box-shadow: 0 18px 42px rgba(28, 22, 16, 0.28);
+            overflow: visible;
+        }
+        .finale figure.gallery-piece img {
+            width: 100%;
+            max-width: 800px;
+            max-height: 82vh;
+            margin: 0 auto;
+        }
+        .finale h2 {
+            margin: 28px 0 8px;
+        }
+        .finale-meta {
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.08em;
+            line-height: 1.45;
+        }
         .lightbox {
             display: none;
             position: fixed;
@@ -164,6 +194,8 @@
             .row, .pair { grid-template-columns: 1fr; }
             .row.single figure { width: 100%; }
             .pair .small { width: min(68%, 280px); justify-self: center; }
+            .finale { margin-top: 64px; padding-top: 48px; }
+            .finale figure.gallery-piece { width: 100%; }
         }
     </style>
 </head>
@@ -328,15 +360,13 @@
             </div>
         </section>
 
-        <section>
+        <section class="finale">
+            <figure class="gallery-piece" onclick="openLightbox(this)" data-caption="Moon Passage. Acrylic over printed tissue, 36 × 36 inches, 2026.">
+                <img src="Moon-Passage.webp" width="2500" height="2500" alt="Moon Passage, the finished painting: a lone figure rowing a small boat toward a moonlit opening in dark waves.">
+            </figure>
             <h2>Moon Passage</h2>
-            <div class="row single">
-                <figure onclick="openLightbox(this)" data-caption="Moon Passage, acrylic over printed tissue, 36 × 36 inches, 2026. Varnished and signed.">
-                    <img src="process/painting/3_moon_passage.webp" width="1600" height="1600" alt="Moon Passage, the finished painting: a lone figure rowing a small boat toward a moonlit opening in dark waves." loading="lazy">
-                    <figcaption>Moon Passage, acrylic over printed tissue, 36 × 36 inches, 2026. Varnished and signed.</figcaption>
-                </figure>
-            </div>
-            <p class="closing">See it with the other sea paintings on <a href="sea.html">Call of the Sea</a>.</p>
+            <p class="finale-meta">Acrylic over printed tissue, 36 × 36 inches, 2026</p>
+            <p class="closing"><a href="sea.html">Call of the Sea</a></p>
         </section>
     </div>
 
